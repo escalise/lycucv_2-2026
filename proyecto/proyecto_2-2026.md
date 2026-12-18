@@ -13,7 +13,7 @@ Tanto el **lenguaje de programación de implementación** (por ejemplo: **Python
 
 ## Aspectos generales de las entregas
 
-`COOLc` se desarrollará en cuatro (4) etapas: **lexer**, **parser**, **analizador semántico** y **backend (núcleo + menú)**. Cada etapa requiere el producto de la anterior para ser desarrollada.
+`COOLc` se desarrollará en cuatro (4) etapas: **lexer**, **parser**, **analizador semántico** y **backend (núcleo + alternativa)**. Cada etapa requiere el producto de la anterior para ser desarrollada.
 
 ### Entrega 1 — Analizador Léxico (Lexer) *(una semana)*
 
@@ -71,7 +71,7 @@ El objetivo de esta etapa es realizar las verificaciones semánticas, anotar el 
 
 ### Entrega 4 — Backend: núcleo común + opciones de especialización *(cuatro semanas)*
 
-Esta última entrega sigue un esquema **híbrido (núcleo obligatorio + menú a elección)** a partir del **AST anotado con tipos** y la **Tabla de Símbolos** generados en la Entrega 3. Cada equipo deberá implementar el núcleo común y elegir **una (1) alternativa del menú** (informándola al profesor al cerrar la Entrega 3).
+Esta última entrega sigue un esquema **híbrido (núcleo obligatorio + alternativa a elegir)** a partir del **AST anotado con tipos** y la **Tabla de Símbolos** generados en la Entrega 3. Cada equipo deberá implementar el núcleo común y elegir **una (1) alternativa** (informándola al cerrar la Entrega 3).
 
 #### A. Núcleo obligatorio *(para todos los equipos)*
 - **Normalización del AST anotado:** transformar explícitamente las construcciones propias de COOL antes de generar código o ejecutar (p. ej. descomposición de `let` múltiples en `let` anidados simples, inicialización explícita de valores por defecto `Int = 0`, `String = ""`, `Bool = false`, resolución explícita de herencia de atributos/métodos y manejo del despacho estático `e@T.m(...)`). Debe ofrecerse una opción para inspeccionar esta representación normalizada (p. ej. `--dump-ir` o `--dump-ast`).
@@ -81,7 +81,6 @@ Esta última entrega sigue un esquema **híbrido (núcleo obligatorio + menú a 
 1. **Opción 1 — Transpilador fuente-a-fuente (`COOL2Python`, `COOL2Java`, `COOL2JS/TS` o `COOL2C++`):** traducir el programa COOL a código equivalente legible y ejecutable en el lenguaje destino elegido, respetando los tipos, herencia, despacho estático y la naturaleza **orientada a expresiones** de COOL (`if-then-else`, `let`, bloques `{ ... }`, `case`). El código generado debe compilar/ejecutar correctamente y producir la salida esperada.
 2. **Opción 2 — Generador de Código Intermedio (C3D/TAC) + optimizaciones + intérprete de C3D:** traducir el AST normalizado a Código de Tres Direcciones (cuádruplas con temporales, etiquetas, saltos condicionales, llamadas y despacho de métodos), implementar al menos **dos (2) optimizaciones locales** sobre el IR (p. ej. *constant folding*, propagación de copias o eliminación de código muerto) mostrando el C3D antes y después de optimizar, e incluir un intérprete minimalista de C3D que ejecute el programa resultante.
 3. **Opción 3 — Intérprete operacional con entorno y almacén (`COOLint`):** ejecutar el AST normalizado siguiendo la semántica operacional de COOL (entorno `E`, almacén/*heap* `S` y pila de registros de activación), proveyendo un modo `--debug` / `--trace` que permita inspeccionar el contenido de los registros de activación y el estado de ejecución en cada invocación.
-4. **Bono opcional (extensión avanzada):** generación hacia *WebAssembly Text* (`.wat`) ejecutable en Node.js o `wasmtime` para el subconjunto acordado de COOL.
 
 ---
 
@@ -135,16 +134,13 @@ En este curso **se permite y fomenta el uso responsable de LLMs y agentes de có
 
 - Toda documentación debe entregarse en **Markdown (`.md`)**, **HTML** o texto plano; no se aceptan documentos Word (`.doc`/`.docx`).
 - **Grupos de dos (2) personas.** A la brevedad, cada equipo deberá notificar al profesor los integrantes, el enlace al repositorio GitHub, el lenguaje de programación y el generador elegido.
-- **Evaluación: ** combina entregas parciales y entrega final en cuatro dimensiones:
-  1. **Corrección funcional (30%):** pruebas automatizadas (incluyendo batería oculta del profesor) y cumplimiento estricto de formatos de sal`ida y error.
-  2. **Defensa técnica individual y micro-cambio en vivo (40%):** dominio real del código, explicación de decisiones y modificación acotada sin IA (nota diferenciable por integrante).
-  3. **Ingeniería, Git y uso crítico de IA (15%):** commits incrementales y balanceados, calidad de la suite de pruebas propia y rigurosidad de `ai/` (`AGENTS.md`, prompts y `bitacora_ia.md`).
-  4. **Diseño de compiladores y documentación (15%):** separación limpia de fases, diseño del AST/tabla de símbolos/normalización y reproducibilidad.
-- **Fechas de las entregas** *(antes de las 11:59 p.m., GMT-4 / VET, mediante tag en GitHub)*:
-  - **Entrega 1 (`v1-lexer`):** *[Semana 6]*
-  - **Entrega 2 (`v2-parser`):** *[Semana 8]*
-  - **Entrega 3 (`v3-semant`):** *[Semana 10]*
-  - **Entrega 4 (`v4-final`):** *[Semana 14]*
+- **Evaluación:** cada entrega tendrá su rúbrica de evaluación que contendrá como mínimo características implementadas, cobertura de casos de prueba y documentación y uso crítico de LLMs. Cada entrega tendrá su rúbrica individual adaptada a lo solicitado. Del 100% de la nota del proyecto, la ponderación entre las entregas será: lexer 15%, parser 20%, analizador semántico 30% y entrega final 35%.
+  
+- **Fechas de las entregas** *(antes de las 04:00 a.m., GMT-4/VET, mediante tag en GitHub)*:
+  - **Entrega 1 (`v1-lexer`):** [17/01/2027, Semana 6]
+  - **Entrega 2 (`v2-parser`):** [31/01/2027, Semana 8]
+  - **Entrega 3 (`v3-semant`):** [14/02/2027, Semana 10]
+  - **Entrega 4 (`v4-final`):** [14/03/2027, Semana 14]
 
 ---
 
@@ -155,5 +151,5 @@ La descripción oficial de COOL —características, gramática léxica/sintáct
 Have fun!
 
 ---
-*Eugenio Scalise — diciembre 2026*
+*Eugenio Scalise — diciembre 2026*<br>
 *Última modificación: 11 de diciembre de 2026*
