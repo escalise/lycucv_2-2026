@@ -54,7 +54,7 @@ El objetivo de esta etapa es producir el analizador sintáctico que verifica la 
 
 ---
 
-### Entrega 3 — Verificador Semántico y Tabla de Símbolos *(tres semanas)*
+### Entrega 3 — Verificador Semántico y Tabla de Símbolos *(dos semanas)*
 
 El objetivo de esta etapa es realizar las verificaciones semánticas, anotar el AST con tipos e implementar la tabla de símbolos. Para esta entrega se debe:
 
@@ -152,4 +152,4 @@ Have fun!
 
 ---
 *Eugenio Scalise — diciembre 2026*<br>
-*Última modificación: 11 de diciembre de 2026*
+*Última modificación: 18 de diciembre de 2026*
